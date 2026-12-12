@@ -4,7 +4,7 @@
 
 A normal diff tells you what changed. A ChangePact contract also tells you what **should have changed but didn't**. Use it before merging an AI-assisted config edit, checking a generated settings file, or moving JSON between environments. The same engine runs in a browser and in CI.
 
-[Download the offline app](https://github.com/kavianpcx/changepact/archive/refs/heads/main.zip) · [See the example](examples/) · [MIT license](LICENSE)
+[Try the live demo](https://kavianpcx.github.io/changepact/) · [Download the offline app](https://github.com/kavianpcx/changepact/archive/refs/heads/main.zip) · [See the example](examples/) · [MIT license](LICENSE)
 
 ![ChangePact example: two allowed changes, one unexpected change, and one missing required change](docs/preview.webp)
 
