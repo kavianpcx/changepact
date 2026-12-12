@@ -1,0 +1,5 @@
+{
+  "allow": ["/service/port"],
+  "allowUnder": ["/labels"],
+  "require": ["/release/version"]
+}

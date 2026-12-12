@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ChangePact — Did only the intended changes land?</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pact.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b9f796"/><path d="M8 11h7l3 5-3 5H8m10-10h6m-6 10h6" fill="none" stroke="#1b2b1d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> ChangePact <span>v0.1</span></div>
+    <div class="local"><span></span> Runs entirely on your device</div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="kicker">CONFIG CHANGE CONTRACTS</p>
+      <h1>Did only the intended<br class="break"> changes land?</h1>
+      <p>Compare two JSON snapshots against the changes you agreed on. Catch surprises, spot missing edits, and share a receipt without sharing config values.</p>
+    </section>
+    <section class="board" aria-label="Comparison workspace">
+      <div class="actions">
+        <h2>Comparison workspace</h2>
+        <div>
+          <button type="button" class="secondary" id="example">Load example</button>
+          <button type="button" class="secondary" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="editors">
+        <section>
+          <label for="before"><span>01</span> Before</label>
+          <textarea id="before" rows="9" spellcheck="false" placeholder="Paste the original JSON"></textarea>
+          <label class="upload" for="before-file">Or open a file</label>
+          <input type="file" id="before-file" accept=".json,application/json,text/plain">
+        </section>
+        <section>
+          <label for="after"><span>02</span> After</label>
+          <textarea id="after" rows="9" spellcheck="false" placeholder="Paste the proposed JSON"></textarea>
+          <label class="upload" for="after-file">Or open a file</label>
+          <input type="file" id="after-file" accept=".json,application/json,text/plain">
+        </section>
+        <section>
+          <label for="contract"><span>03</span> Contract</label>
+          <textarea id="contract" rows="9" spellcheck="false" aria-describedby="hint"
+            placeholder='{"require":["/service/port"]}'></textarea>
+          <label class="upload" for="contract-file">Or open a file</label>
+          <input type="file" id="contract-file" accept=".json,application/json,text/plain">
+        </section>
+      </div>
+      <div class="run">
+        <p id="hint"><code>allow</code> permits a path · <code>allowUnder</code> permits a subtree · <code>require</code> expects a change</p>
+        <button type="button" id="run">Check changes <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section class="board output" aria-labelledby="out-title">
+      <div class="actions">
+        <div><h2 id="out-title">Result</h2><p id="status" role="status">No comparison yet.</p></div>
+        <button type="button" class="secondary" id="save" disabled>Download receipt</button>
+      </div>
+      <div class="stats">
+        <div><strong id="allowed">0</strong><span>Allowed</span></div>
+        <div><strong id="unexpected">0</strong><span>Unexpected</span></div>
+        <div><strong id="missing">0</strong><span>Missing</span></div>
+      </div>
+      <label id="private"><input type="checkbox" id="paths"> Include JSON paths in receipt (key names can be sensitive)</label>
+      <p id="limit" hidden></p>
+      <ul id="rows" aria-label="Change details" hidden></ul>
+    </section>
+  </main>
+  <footer><span>Local data · No upload, telemetry, or storage</span><span>MIT · Built for review and CI</span></footer>
+</body>
+</html>
